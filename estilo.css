@@ -1,0 +1,262 @@
+@charset "UTF-8";
+/* Declara que o arquivo CSS está codificado em UTF-8 */
+/* RESET E BOX-SIZING */
+* {
+  box-sizing: border-box;
+  /* Inclui padding e border no cálculo de largura e altura */
+  margin: 0;
+  /* Remove margens padrão do navegador */
+  padding: 0;
+  /* Remove padding padrão do navegador */
+}
+h2{
+  text-align: center;
+}
+
+/* CONFIGURAÇÃO DA PÁGINA */
+html,
+body {
+  height: 100%;
+  /* Garante que o body e html ocupem toda a altura do viewport */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Fonte legível */
+  color: #111;
+  /* Cor do texto */
+  background: linear-gradient(to left, #95e598, #bee9e9);
+  /* Fundo em gradiente */
+  -webkit-font-smoothing: antialiased;
+  /* Suaviza fontes em navegadores WebKit */
+  -moz-osx-font-smoothing: grayscale;
+  /* Suaviza fontes no Firefox/macOS */
+}
+
+/* CABEÇALHO */
+header {
+  background: green;
+  /* Define a cor de fundo do header */
+  padding: clamp(0.4rem, 1.6vw, 1rem);
+  /* Espaçamento interno do header (responsivo: mínimo 0.4rem, máximo 1rem) */
+  text-align: center;
+  /* Centraliza horizontalmente o conteúdo em linha (h1) */
+  position: relative;
+  /* Torna o header um "container de referência" 
+  para elementos com position:absolute (o botão) */
+  border-bottom-left-radius: 20px;  /* arredonda o canto inferior esquerdo */
+  border-bottom-right-radius: 20px; /* arredonda o canto inferior direito */
+}
+
+header h1 {
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  /* Define tamanho de fonte responsivo (min 1.2rem, máx 2rem, varia com largura da tela) */
+  color: #fff;
+  /* Define cor do texto (branco) */
+  font-family: cursive;
+  /* Define a família da fonte como cursiva */
+  margin: 0;
+  /* Remove margens padrão aplicadas pelo navegador */
+}
+
+/* BOTÃO */
+/* ------------------- */
+.btn {
+  background: #044207;
+  /* Cor de fundo do botão (verde escuro) */
+  padding: 10px 20px;
+  /* Espaçamento interno (10px vertical, 20px horizontal) */
+  text-decoration: none;
+  /* Remove o sublinhado (caso seja um <a>) */
+  font-family: "DM Sans", sans-serif;
+  /* Fonte usada no botão */
+  font-size: 15px;
+  /* Define o tamanho da fonte */
+  color: white;
+  /* Define a cor do texto como branco */
+  border-radius: 20px;
+  /* Arredonda os cantos do botão */
+  transition: 0.5s all;
+  /* Suaviza as mudanças de estilo em 0.5 segundos 
+    (ex.: hover ou focus) */
+  font-weight: bold;
+  /* Deixa o texto em negrito */
+  position: absolute;
+  /* Remove o botão do fluxo normal e permite posicionamento livre */
+  right: 1rem;
+  /* Encosta o botão no lado direito do header, 
+    deixando 1rem de espaço da borda */
+  top: 50%;
+  /* Posiciona o botão na metade da altura do header */
+  transform: translateY(-50%);
+  /* Corrige o alinhamento vertical, 
+    movendo o botão para cima 50% da sua própria altura */
+}
+
+.btn:hover {
+  background: #8edd90;
+  /* Muda a cor de fundo (verde mais claro) */
+  transform: translateY(-50%) scale(1.1);
+  /* Mantém o alinhamento vertical (translateY) e 
+       aumenta o tamanho em 10% (scale 1.1) */
+  cursor: pointer;
+  /* Mostra a "mãozinha" para indicar clique */
+}
+
+.voltar {
+  position: absolute;
+  /* Permite posicionar livremente dentro do header */
+  left: 1rem;
+  /* Encosta no canto esquerdo */
+  top: 50%;
+  /* Posiciona no meio vertical */
+  transform: translateY(-50%);
+  /* Centraliza verticalmente */
+  display: inline-block;
+  /* Garante que o link se comporte como bloco */
+}
+
+/* IMAGEM DO BOTÃO */
+.voltar img {
+  width: 80px;
+  /* Define a largura fixa da imagem em 80px. 
+     Isso garante que todas as imagens nesse botão terão o mesmo tamanho. */
+  height: auto;
+  /* Mantém a proporção original da imagem.
+     Ou seja, ajusta a altura automaticamente de acordo com a largura definida. */
+  display: block;
+  /* Faz a imagem se comportar como um "bloco".
+     Isso elimina pequenos espaços indesejados em volta dela (que aparecem se fosse inline). */
+  transition: transform 0.3s ease, filter 0.3s ease;
+  /* Define uma transição suave para mudanças em transform (ex.: scale, translate)
+     e filter (ex.: brilho, contraste).
+     A duração é de 0.3 segundos e o "ease" cria um movimento mais natural 
+     (início rápido e fim mais lento). */
+}
+
+/* EFEITO HOVER */
+.voltar:hover img {
+  transform: scale(1.1);
+  /* Aumenta ligeiramente (10%) */
+  filter: brightness(1.1);
+  /* Dá um leve destaque */
+  cursor: pointer;
+  /* Mostra a mãozinha ao passar o mouse */
+}
+
+/* CONTAINER PRINCIPAL */
+.principal {
+  margin: 18px auto;
+  /* Margem externa (superior/inferior = 18px, centralizado horizontalmente) */
+  max-width: 90%;
+  /* Antes era 90%, agora aumentamos para 95% para reduzir o espaço lateral 
+     entre o container e as bordas do body pela metade */
+  background: #fafafa;
+  /* Fundo claro */
+  /* Borda verde */
+  border-radius: 8px;
+  /* Cantos arredondados */
+  padding: 1.25rem;
+  /* Espaço interno */
+  display: flex;
+  /* Flexbox para organizar filhos */
+  flex-direction: column;
+  /* Empilha elementos verticalmente */
+  gap: 1rem;
+  /* Espaço entre elementos filhos */
+  border: red;
+}
+
+/* HERO - IMAGEM FULL-BLEED */
+.hero {
+  width: 100%;
+  /* Ocupa 100% do container pai */
+  overflow: hidden;
+  /* Esconde conteúdo que ultrapasse a caixa */
+  border-radius: 6px;
+  /* Arredonda levemente as bordas */
+}
+
+.hero img {
+  display: block;
+  /* Remove espaços de imagens inline */
+  width: 100vw;
+  /* Ocupa toda a largura da viewport */
+  max-width: none;
+  /* Garante que não seja limitado pelo container */
+  margin-left: 50%;
+  transform: translateX(-50%);
+  /* Centraliza horizontalmente */
+  height: auto;
+  /* Mantém proporção da imagem */
+  object-fit: cover;
+  /* Cobre área da imagem sem distorcer */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  /* Sombra leve */
+}
+.hero2 img {
+  width: 40%;       /* largura ocupa 40% do elemento pai */
+  height: auto;     /* mantém proporção original da imagem */
+  display: block;   /* imagem se comporta como bloco */
+  margin-left: 0;   /* encostada à esquerda */
+  transform: none;  /* sem transformação (zoom, rotação etc.) */
+}
+
+.hero3 img {
+  width: 40%;       /* largura ocupa 40% do elemento pai */
+  height: auto;     /* mantém proporção original da imagem */
+  display: block;   /* imagem se comporta como bloco */
+  margin-left: 0;   /* encostada à esquerda */
+  transform: none;  /* sem transformação (zoom, rotação etc.) */
+}
+
+/* TEXTOS DENTRO DO CONTAINER */
+.txt1,
+.txt2,
+.txt3 {
+  padding: 0.5rem;
+  /* Espaçamento interno */
+}
+
+.txt1 h2,
+.txt2 h2,
+.txt3 h2,
+.txt4 h2 {
+  margin-bottom: 0.5rem;
+  /* Espaço abaixo do título */
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  /* Tamanho responsivo do subtítulo */
+}
+
+.txt1 p,
+.txt2 p,
+.txt3 p,
+.txt4 p {
+  margin-bottom: 0.9rem;
+  /* Espaço entre parágrafos */
+  line-height: 1.6;
+  /* Altura de linha para leitura confortável */
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  /* Tamanho responsivo do texto */
+  text-align: justify;
+  /* Texto justificado */
+}
+.txt4{
+  margin-left: 10%;
+}
+ol li::marker {
+  font-weight: bold; /* deixa os números em negrito */
+}
+
+/* RESPONSIVIDADE PARA TELAS PEQUENAS */
+@media (max-width: 600px) {
+  .principal {
+    padding: 0.9rem;
+    gap: 0.75rem;
+    /* Ajustes para mobile */
+    margin: 12px auto;
+    /* Margem menor em telas pequenas */
+  }
+
+  .hero img {
+    width: 100vw;
+    /* Mantém full-bleed em mobile */
+  }
+}
